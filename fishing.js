@@ -512,7 +512,12 @@
   // Dock rank: restaurant-flavored, climbs with days cleared (12 pts each) + fish landed.
   const RANKS = [[0, "New on the dock"], [6, "Bait Runner"], [16, "Dockhand with a Sharpie Name Tag"], [32, "Select Club Closer"], [55, "Vinny's Favorite Fisherman"], [90, "Captain of the S.S. Select Club"], [140, "Table 32 Legend"]];
   const rankFor = (days, fish) => { const sc = days * 12 + fish; let r = RANKS[0][1]; for (const [at, n] of RANKS) if (sc >= at) r = n; return r; };
-  if (typeof module !== "undefined") { module.exports = { bossTaste, reelJudge, OPEN, playable, MISS_LINES, WIN_LINES, MISS_BY, WIN_BY, TWIST_FX, SHIFTS, RARITY, FISH, rollFish, RODS, REELS, buildCards, pick, grade, mastery, TOPICS, GAPS, NIGHTS, SHOP, BAIT, dealId, price, cost, DEATHS, CAST, EULOGY, CAMEOS, CREW, FACE, CARD_R, TAUNT, NO_PHOTO, noteMiss, studyList, SECRETS, UNLOCKS, SPECIALS, payout, regionClash, LVL_PULL, rankFor, RANKS, reelResult, REEL_FX, GOAL, dayKey, prevDay, bumpStreak, streakNow, goalNow }; return; }
+  // Save code: the whole save as text he can text to himself and load on any phone (iPhones wipe a site's saved data after ~7 days unused).
+  const saveCode = (o) => { let b = ""; for (const x of new TextEncoder().encode(JSON.stringify(o))) b += String.fromCharCode(x); return "GOODFILLETS-SAVE:" + btoa(b); };
+  const readCode = (t) => { try { const m = String(t).replace(/\s+/g, "").match(/^GOODFILLETS-SAVE:([A-Za-z0-9+/=]+)$/); if (!m) return null;
+    const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]), (ch) => ch.charCodeAt(0))));
+    return o && typeof o === "object" && !Array.isArray(o) && typeof o.night === "number" && o.c && typeof o.c === "object" ? o : null; } catch (e) { return null; } };
+  if (typeof module !== "undefined") { module.exports = { saveCode, readCode, bossTaste, reelJudge, OPEN, playable, MISS_LINES, WIN_LINES, MISS_BY, WIN_BY, TWIST_FX, SHIFTS, RARITY, FISH, rollFish, RODS, REELS, buildCards, pick, grade, mastery, TOPICS, GAPS, NIGHTS, SHOP, BAIT, dealId, price, cost, DEATHS, CAST, EULOGY, CAMEOS, CREW, FACE, CARD_R, TAUNT, NO_PHOTO, noteMiss, studyList, SECRETS, UNLOCKS, SPECIALS, payout, regionClash, LVL_PULL, rankFor, RANKS, reelResult, REEL_FX, GOAL, dayKey, prevDay, bumpStreak, streakNow, goalNow }; return; }
 
   // ================= the game (browser only) =================
   const KEY = "wg-fish-v1";
@@ -803,12 +808,12 @@
   function home() {
     mode = "home"; bob = null; $("hud").hidden = true; $("msg").textContent = ""; scene(null);
     const n = night();
-    show(`<h1 class="inpanel">FREE<br>WILLIE G'S</h1><p class="sub inpanel">${st.night >= NIGHTS.length ? "Back on the floor. Every table, every time." : !st.cast && !st.night ? "Catch fish. Answer menu questions. Win your server job back." : "demoted to fisherman. still offering LS."}</p>
+    show(`<h1 class="inpanel">GOOD<br>FILLETS</h1><p class="sub inpanel">${st.night >= NIGHTS.length ? "Back on the floor. Every table, every time." : !st.cast && !st.night ? "Catch fish. Answer menu questions. Win your server job back." : "demoted to fisherman. still offering LS."}</p>
       <div class="stats"><div><b>$${st.cash}</b><span>tips to spend</span></div><div><b>${st.night < NIGHTS.length ? st.night + 1 + "/7" : "Done ★"}</b><span>day</span></div><div><b>${rank()}</b><span>rank</span></div></div>
       <button class="go" id="go">▶ ${st.night ? "CONTINUE" : "START"}: ${n.name}</button>
       <div class="row four"><button class="btn" id="shop">SHOP</button><button class="btn" id="prac">PRACTICE</button><button class="btn" id="crew">CREW ${crewGot().length}/${CREW.length}</button><button class="btn" id="log">LOG ${FISH.filter((f) => st.caught[f.id]).length}/${FISH.length}</button></div>
       ${goalHtml()}<div class="bars">${bars()}</div>
-      <div class="row sndrow"><button class="link" id="snd">SOUND: ${st.sound ? "ON" : "OFF"}</button><button class="link" id="mus">MUSIC: ${st.music ? "ON" : "OFF"}</button><button class="link gfbtn" id="gfb">🎻 GODFATHER THEME</button></div>
+      <div class="row sndrow"><button class="link" id="snd">SOUND: ${st.sound ? "ON" : "OFF"}</button><button class="link" id="mus">MUSIC: ${st.music ? "ON" : "OFF"}</button><button class="link gfbtn" id="gfb">🎻 GODFATHER THEME</button><button class="link gfbtn" id="sv">💾 SAVE GAME</button></div>
       <p class="credits">Music: Kevin MacLeod (incompetech.com), CC BY 4.0 · Gull: Tony Phillips, CC BY 3.0 · Punch, coins: Gravity Sound, CC BY 4.0 · other sounds public domain</p>`);
     $("panel").classList.add("compact"); document.body.classList.add("home"); $("hero").querySelector("p").textContent = $("panel").querySelector(".sub").textContent; // tagline stays owned by the story text
     on("go", () => st.name ? talk(n.intro, () => start(n, false), n) : askName());
@@ -816,7 +821,18 @@
     on("shop", shop); on("prac", practice);
     on("snd", () => { st.sound = !st.sound; save(); home(); });
     on("mus", () => { st.music = !st.music; save(); home(); });
-    on("gfb", godfather);
+    on("gfb", godfather); on("sv", saveGame);
+  }
+  function saveGame() {
+    const code = saveCode(st);
+    show(`<h1>SAVE GAME</h1><p class="sub">Your progress saves on this phone by itself. This code is your backup: text it to yourself, then load it on any phone or after the phone clears it.</p>
+      <textarea id="code" class="code" readonly>${code}</textarea><button class="go" id="send">📤 SEND MY SAVE CODE</button>
+      <p class="sub">Have a code? Paste it here to load it. It replaces this phone's progress.</p><textarea id="paste" class="code" placeholder="Paste a save code"></textarea>
+      <button class="btn" id="load">LOAD THIS CODE</button><p class="res no" id="bad" hidden>That code didn't work. Copy the whole thing and try again.</p><button class="link" id="back">◀ BACK</button>`);
+    on("send", async () => { try { if (navigator.share) return await navigator.share({ title: "Goodfillets save", text: code }); await navigator.clipboard.writeText(code); $("send").textContent = "✅ COPIED"; } catch (e) { $("code").select(); } });
+    on("load", () => { const o = readCode($("paste").value); if (!o) { $("bad").hidden = false; return; }
+      for (const k of Object.keys(st)) delete st[k]; Object.assign(st, { cast: 0, c: {}, tips: 0, cash: 0, best: 0, bestCombo: 0, caught: {}, sound: true, music: true, night: 0, up: {} }, o); save(); sfx.win(); home(); });
+    on("back", home);
   }
   function askName() {
     show(`<h1>WHO ARE YOU?</h1><p class="sub">Your name goes in the story.</p><input id="nm" maxlength="14" placeholder="first name" autocomplete="off"><button class="go" id="ok">THAT'S ME ▶</button>`);
