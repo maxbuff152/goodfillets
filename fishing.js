@@ -218,6 +218,8 @@
   // shown (one shift): question -> times asked. No repeats in a shift, except one golden retry of a card missed tonight.
   // Question types for the per-shift cap: the three wine-list lookups (glass, origin, list section) are one type.
   const typeOf = (c) => (/^(grape|region|list)$/.test(c.kind) ? "winelist" : c.kind), ROTE = new Set(["winelist", "drink", "in", "sell"]), stemOf = (c) => (c.kind === "list" ? "list" : "");
+  // Practice ponds cut across topics: today's fresh fish sheet, the cocktail list, the wines by the glass.
+  const PONDS = { fresh: (c) => c.fresh, cocktails: (c) => c.kind === "drink", glass: (c) => /^(grape|region|list)$/.test(c.kind) };
   function pick(cards, st, topic, rnd = Math.random, want = 0, boss = "", shown = null) {
     // A missed card comes back at most ONCE a shift (a golden retry) and never sooner than 4 casts later; anything else is asked once.
     const hist = shown ? shown["\0h"] || (shown["\0h"] = []) : [], now = st.cast, golden = (c) => { const z = st.c[c.id] || {}; return z.b === 0 && z.miss > 0 && z.due <= now; };
@@ -225,7 +227,7 @@
     const fresh = (c) => !shown || !shown[c.q] || (shown[c.q] === 1 && retryOk(c));
     // The first 3 casts of a shift are real menu/service basics: staff-name and opening-date trivia waits.
     const opening = (c) => !(c.late && hist.length < 3);
-    const bossPool = boss ? cards.filter((c) => c.boss === boss) : [], topicPool = cards.filter((c) => (topic === "all" || c.t === topic || (topic === "fresh" && c.fresh)) && !(want && c.boss));
+    const bossPool = boss ? cards.filter((c) => c.boss === boss) : [], topicPool = cards.filter((c) => (topic === "all" || c.t === topic || (PONDS[topic] && PONDS[topic](c))) && !(want && c.boss));
     // The menu-only public build has no service/scenario cards, so an empty pool falls back instead of crashing.
     const base = bossPool.length ? bossPool : topicPool.length ? topicPool : cards, base0 = base.some(opening) ? base.filter(opening) : base;
     const pool0 = base0.some(fresh) ? base0.filter(fresh) : (cards.some((c) => opening(c) && fresh(c) && !c.boss) && !bossPool.length ? cards.filter((c) => opening(c) && fresh(c) && !c.boss) : base0);
@@ -853,7 +855,7 @@
     on("dock", home);
   }
   function practice() {
-    show(`<h1>PRACTICE</h1><p class="sub">no story, no pressure, no tips. pick a pond.</p><div class="chips">${[["fresh", "🐟 Fresh fish sheet"], ["all", "Everything"], ...Object.entries(TOPICS).map(([k, v]) => [k, v.label])].map(([k, l]) =>
+    show(`<h1>PRACTICE</h1><p class="sub">no story, no pressure, no tips. pick a pond.</p><div class="chips ponds">${[["fresh", "🐟 Fresh fish sheet"], ["cocktails", "🍸 Cocktails"], ["glass", "🍷 By the glass"], ["all", "Everything"], ...Object.entries(TOPICS).map(([k, v]) => [k, v.label])].map(([k, l]) =>
       `<button class="btn" data-t="${k}">${l}</button>`).join("")}</div><button class="link" id="back">◀ BACK</button>`);
     $("panel").querySelectorAll("[data-t]").forEach((b) => b.onclick = () => { sfx.blip(); start({ ...OPEN, floor: false, lab: null, t: b.dataset.t, name: "Practice" }, true); });
     on("back", home);
