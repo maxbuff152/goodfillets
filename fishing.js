@@ -175,7 +175,7 @@
     // Staff names and opening dates are trivia, not menu basics: hardest level, never in a shift's first 3 casts.
     const TRIVIA = /General Manager|Sommelier's name|open at The Post Oak|setting the standard since/i;
     for (const f of d.facts) if (f.o && topicOf[f.c]) add("fact:" + f.q, f.c === "place" && BAR_Q.test(f.q) ? "wine" : topicOf[f.c], f.q, f.ma || f.a, f.o.slice(0, 3), TRIVIA.test(f.q) ? { lvl: 3, late: true, w: f.w || brief(f.a) } : { lvl: lvlOf[f.c], w: f.w || brief(f.a) });
-    for (const x of extra) add("x:" + x.q, x.t, x.q, x.a, x.o.slice(0, 3), { lvl: x.lvl, w: x.w, boss: x.boss, say: x.say });
+    for (const x of extra) add("x:" + x.q, x.t, x.q, x.a, x.o.slice(0, 3), { lvl: x.lvl, w: x.w, boss: x.boss, say: x.say, fresh: x.fresh });
     // Wrong grapes come from the same style (a Cab against reds, not ice wine), never one that shares a word with the
     // answer (Chardonnay vs "Chablis (Chardonnay)"). Name words stay visible: blanking "Sake Ono" turned the answer into "___ sake".
     const kind = (w) => w.k || { Red: "red", Sparkling: "bubbles", Dessert: "dessert", Sake: "sake" }[w.s] || "white";
@@ -225,7 +225,7 @@
     const fresh = (c) => !shown || !shown[c.q] || (shown[c.q] === 1 && retryOk(c));
     // The first 3 casts of a shift are real menu/service basics: staff-name and opening-date trivia waits.
     const opening = (c) => !(c.late && hist.length < 3);
-    const bossPool = boss ? cards.filter((c) => c.boss === boss) : [], topicPool = cards.filter((c) => (topic === "all" || c.t === topic) && !(want && c.boss));
+    const bossPool = boss ? cards.filter((c) => c.boss === boss) : [], topicPool = cards.filter((c) => (topic === "all" || c.t === topic || (topic === "fresh" && c.fresh)) && !(want && c.boss));
     // The menu-only public build has no service/scenario cards, so an empty pool falls back instead of crashing.
     const base = bossPool.length ? bossPool : topicPool.length ? topicPool : cards, base0 = base.some(opening) ? base.filter(opening) : base;
     const pool0 = base0.some(fresh) ? base0.filter(fresh) : (cards.some((c) => opening(c) && fresh(c) && !c.boss) && !bossPool.length ? cards.filter((c) => opening(c) && fresh(c) && !c.boss) : base0);
@@ -853,7 +853,7 @@
     on("dock", home);
   }
   function practice() {
-    show(`<h1>PRACTICE</h1><p class="sub">no story, no pressure, no tips. pick a pond.</p><div class="chips">${[["all", "Everything"], ...Object.entries(TOPICS).map(([k, v]) => [k, v.label])].map(([k, l]) =>
+    show(`<h1>PRACTICE</h1><p class="sub">no story, no pressure, no tips. pick a pond.</p><div class="chips">${[["fresh", "🐟 Fresh fish sheet"], ["all", "Everything"], ...Object.entries(TOPICS).map(([k, v]) => [k, v.label])].map(([k, l]) =>
       `<button class="btn" data-t="${k}">${l}</button>`).join("")}</div><button class="link" id="back">◀ BACK</button>`);
     $("panel").querySelectorAll("[data-t]").forEach((b) => b.onclick = () => { sfx.blip(); start({ ...OPEN, floor: false, lab: null, t: b.dataset.t, name: "Practice" }, true); });
     on("back", home);
