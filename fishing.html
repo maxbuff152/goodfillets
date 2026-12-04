@@ -204,7 +204,7 @@
   .panel.result { max-height: calc(100vh - 110px); } .panel.result h2 { font-size: 17px; margin: 6px 0; } .panel.result .opt { min-height: 40px; padding: 8px 14px; }
   .panel.result .res { margin-top: 8px; font-size: 16px; } .panel.result .res small { font-size: 14px; margin-top: 4px; } .panel.result .res em { margin-top: 3px; }
   .panel.result .reveal { display: inline-block; } .panel.result .catchimg { width: auto; height: 44px; margin: 0 auto 2px; } .panel.result .catchimg.bossart { width: auto; height: 56px; aspect-ratio: 3 / 4; }
-  @media (max-height: 700px) { .panel.result .res small:not(.why), .panel.result .res em:not(.taste) { display: none; } }
+  .panel { touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; } /* every line of the catch card stays readable: scroll, never hide */
   .res em.taste { color: #bfe8ff; font-weight: 500; letter-spacing: .2px; }
   .panel.result .reveal.rays::before { width: 150px; height: 150px; margin: -75px; } .panel.result .go { margin-top: 8px; padding: 12px 10px; }
   #rbar { position: fixed; z-index: 12; left: 50%; top: 26%; width: min(78vw, 320px); height: 22px; transform: translateX(-50%); border-radius: 22px; background: rgba(10,28,48,.7); border: 2px solid rgba(255,255,255,.5); box-shadow: 0 6px 18px rgba(0,0,0,.45); pointer-events: none; animation: rin .15s ease-out; }
