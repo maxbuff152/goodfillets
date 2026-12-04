@@ -11,6 +11,32 @@ window.STUDY_DECKS = [{
     sh: "Shellfish", mo: "Mollusk", fi: "Fish", mi: "Milk", eg: "Egg", wh: "Wheat / gluten",
     so: "Soy", pe: "Peanut", tn: "Tree nut", se: "Sesame"
   },
+  // Market Menu (the daily fresh-fish sheet), Fri Dec 4, 2026, from Maxwell's photo. Changes daily; the game's Market Menu cards come from it.
+  market: [
+    { n: "Red Snapper", s: "Big Fish", r: "Gulf of Mexico", d: "lean, firm texture, sweet, nutty flavor" },
+    { n: "TX Redfish", s: "Big Fish", r: "Texas", d: "sustainably raised, small flake, light flavor, clean sweet finish" },
+    { n: "Flounder", s: "Big Fish", r: "Gulf of Mexico", d: "delicate and flaky, flavor profile reminiscent of shellfish" },
+    { n: "Rainbow Trout", s: "Big Fish", r: "Pacific", d: "meaty with a clean delicate texture" },
+    { n: "Pompano", s: "Big Fish", r: "Gulf of Mexico", d: "firm texture with light meat and mild flavor" },
+    { n: "TX Striped Bass", s: "Big Fish", r: "Texas", d: "sustainably raised, light colored flesh, large flake, robust flavor" },
+    { n: "Big Fish for Two: Texas Redfish", s: "Big Fish", r: "Texas", d: "sustainably raised, small flake, light flavor, clean sweet finish" },
+    { n: "Yellowfin Tuna", s: "Simply Prepared", r: "Pacific", d: "brilliant color, clean in flavor and texture" },
+    { n: "Wild Isle Salmon", s: "Simply Prepared", r: "Scotland", d: "rich & buttery flavor, flaky and silky texture" },
+    { n: "Gulf Red Snapper", s: "Simply Prepared", r: "Gulf of Mexico", d: "large flake, extreme tenderness & moisture, sweet flavor" },
+    { n: "Chilean Sea Bass", s: "Simply Prepared", r: "Patagonia", d: "snow white flesh, broad scalloping flakes, complex and delicate" },
+    { n: "Branzino", s: "Simply Prepared", r: "Mediterranean", d: "delicate flesh, small flake, clean flavor" },
+    { n: "Amberjack", s: "Simply Prepared", r: "Gulf of Mexico", d: "pale pink firm flesh, large flake, sweet flavor" },
+    { n: "Mayflower", s: "Oysters", r: "Cape Cod, Massachusetts", d: "petite, balance of brine and sweetness" },
+    { n: "Murder Point", s: "Oysters", r: "Irvington, Alabama", d: "rich, creamy, slightly metallic, butter finish, long line method" },
+    { n: "High Banks", s: "Oysters", r: "Cape Cod, Massachusetts", d: "deep cup, medium salinity" },
+    { n: "Dunbar", s: "Oysters", r: "Cape Cod, Massachusetts", d: "full meat with earthy finish" },
+    { n: "Spring Creek", s: "Oysters", r: "Cape Cod, Massachusetts", d: "mild brininess, sweet hint of nuts, rack & bag" },
+    { n: "Osprey", s: "Oysters", r: "Prince Edward Island, Canada", d: "mild brininess, sweet finish, bottom cultured" },
+    { n: "Wagyu Sirloin", s: "And...", r: "", d: "topped with crab, crawfish & shrimp, in a cajun cream sauce" },
+    { n: "Blackened Red Amberjack", s: "And...", r: "", d: "blackened shrimp and crab topping served with fried rice" },
+    { n: "Cowboy Ribeye", s: "And...", r: "", d: "36oz bone-in ribeye sliced, served with one side & a choice of caesar salad or chopped salad" },
+    { n: "Jumbo Stone Crab", s: "And...", r: "", d: "creamy stone crab mustard sauce" }
+  ],
   dishes: [
     // ---------- To Share ----------
     { n: "Seafood Martini", s: "To Share", d: "3 crab fingers, 3 boiled shrimp, 1½ oz jumbo lump crab, kimchee dressing, cabbage slaw, hearts of palm, avocado, chives, fried plantain chips", a: ["sh"] },

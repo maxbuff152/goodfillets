@@ -312,19 +312,19 @@
     { id: "catfish", n: "Catfish", r: 0, lb: [2, 9], dish: "Po-Boy", taste: "Mild and a little sweet. Moist, tender flakes.", from: "Came down Buffalo Bayou. He's seen things. Mostly shopping carts." },
     { id: "tilapia", n: "Tilapia", r: 0, lb: [1, 3], dish: "Broiled Seafood Platter", taste: "Very mild and lean. Light, delicate flakes; takes on whatever it's cooked with.", from: "Nobody knows where tilapia comes from. Including the tilapia." },
     { id: "oyster", n: "Gulf Oyster", r: 0, lb: [0.2, 0.5], dish: "Shucked Oysters", taste: "Gulf: big, mild and meaty, with a light brine.", from: "From Galveston Bay. Tastes like the Gulf and a little regret." },
-    { id: "redfish", n: "Redfish", r: 1, lb: [4, 20], dish: "the Market Menu", taste: "Mild and slightly sweet. Firm, moist flakes.", from: "Texas born. Wears a little spot on his tail like a belt buckle." },
-    { id: "snapper", n: "Red Snapper", r: 1, lb: [4, 15], dish: "Snapper Melissa", taste: "Mild and slightly sweet. Lean, firm white flakes.", from: "Gulf royalty. Snapper Melissa is his cousin. He doesn't talk about it." },
+    { id: "redfish", n: "Redfish", r: 1, lb: [4, 20], dish: "the Market Menu", taste: "Small flake, light flavor, clean sweet finish. Texas, sustainably raised.", from: "Texas born. Wears a little spot on his tail like a belt buckle." },
+    { id: "snapper", n: "Red Snapper", r: 1, lb: [4, 15], dish: "Snapper Melissa", taste: "Sweet and nutty. Lean, firm texture. Gulf of Mexico.", from: "Gulf royalty. Snapper Melissa is his cousin. He doesn't talk about it." },
     { id: "bluecrab", n: "Blue Crab", r: 1, lb: [0.3, 1], dish: "Crab Cakes", taste: "Sweet and delicate. Tender, flaky meat.", from: "From Bolivar. Took the ferry. Pinched you for fun." },
     { id: "scallop", n: "Sea Scallop", r: 1, lb: [0.1, 0.3], dish: "Scallops", taste: "Sweet and buttery. Tender, almost melts.", from: "Came down from Massachusetts. Calls 60 degrees 'a cold front' now." },
-    { id: "salmon", n: "Atlantic Salmon", r: 2, lb: [6, 14], dish: "Seared Salmon", taste: "Rich and buttery. Medium-firm, big flakes.", from: "A salmon. In the Gulf. Says he took I-10 and missed his exit." },
+    { id: "salmon", n: "Atlantic Salmon", r: 2, lb: [6, 14], dish: "Seared Salmon", taste: "Rich and buttery. Flaky and silky (Wild Isle, Scotland).", from: "A salmon. In the Gulf. Says he took I-10 and missed his exit." },
     { id: "yellowtail", n: "Yellowtail", r: 2, lb: [8, 20], dish: "Post Oak Roll", taste: "Rich and buttery, clean finish. Silky raw.", from: "Flew in from Japan. Jet-lagged. Still bowed." },
-    { id: "ahi", n: "Ahi Tuna", r: 2, lb: [40, 120], dish: "Ahi Tuna (Hot Rock)", taste: "Meaty and mild. Lean and firm, best seared rare.", from: "All the way from Hawaii. Asked where the poke place is. It's in the Heights." },
-    { id: "seabass", n: "Chilean Sea Bass", r: 3, lb: [10, 30], dish: "Miso Glazed Sea Bass", taste: "Rich and buttery. Big, moist, melt-in-your-mouth flakes.", from: "Swam up from Antarctica. Asked if we validate parking." },
+    { id: "ahi", n: "Ahi Tuna", r: 2, lb: [40, 120], dish: "Ahi Tuna (Hot Rock)", taste: "Clean in flavor and texture, brilliant color (Yellowfin, Pacific).", from: "All the way from Hawaii. Asked where the poke place is. It's in the Heights." },
+    { id: "seabass", n: "Chilean Sea Bass", r: 3, lb: [10, 30], dish: "Miso Glazed Sea Bass", taste: "Complex and delicate. Snow-white flesh, broad scalloping flakes (Patagonia).", from: "Swam up from Antarctica. Asked if we validate parking." },
     { id: "kingcrab", n: "Alaskan King Crab", r: 3, lb: [6, 12], dish: "Alaskan King Crab Legs", taste: "Sweet and rich. Big, meaty leg pieces.", from: "Walked here from Alaska. Took a year. Says Houston is 'kinda muggy.'" },
     { id: "lobster", n: "Maine Lobster", r: 4, lb: [1.5, 4], dish: "Lobster", taste: "Sweet and rich. Firm, tender tail meat.", from: "All the way from Maine. Asked if 'y'all' is one word. It is now." }
   ];
   // Big boss fish you can eat get a flavor note too; the trash panda, seagull and VIP are not food, so none.
-  const BOSS_TASTE = [[/Snapper/, "Mild and slightly sweet. Lean, firm white flakes."], [/Shark/, "Mild and meaty. Firm and dense, like a steak."],
+  const BOSS_TASTE = [[/Snapper/, "Sweet and nutty. Lean, firm texture. Gulf of Mexico."], [/Shark/, "Mild and meaty. Firm and dense, like a steak."],
     [/catfish/i, "Mild and a little sweet. Moist, tender flakes."], [/Grouper/, "Mild and sweet. Firm, big chunky flakes."], [/Swordfish/, "Mild and meaty. Firm, steak-like, best grilled."]];
   const bossTaste = (name) => (BOSS_TASTE.find(([re]) => re.test(name)) || [])[1] || "";
   // luck = rod tier: each tier shifts the odds toward rarer fish. bump = golden/boss casts step up a rarity.
