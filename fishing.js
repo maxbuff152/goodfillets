@@ -609,19 +609,25 @@
       if (!musG) { musG = ac.createGain(); musG.gain.value = 0; ac.createMediaElementSource(MUS).connect(musG).connect(ac.destination); }
       for (const n of ["splash", "register", "bell", "gull", "coins", "punch", "knuckle"]) if (!(n in CLIPS)) { CLIPS[n] = null; fetch(`snd/sfx-${n}.mp3`).then((r) => r.arrayBuffer()).then((a) => ac.decodeAudioData(a)).then((d) => (CLIPS[n] = d)).catch(() => {}); }
     } catch (e) { /* no audio: game still works */ }
+    if ($("gfp") && !gf.live) { gfSay("unMute"); gfSay("setVolume", [80]); gfSay("playVideo"); }
   }
   // Each place has its own song: story scenes, the boss, the floor, the boat days, the pier.
-  const musWant = () => !st.sound || !st.music || $("gf") ? "" : document.body.classList.contains("cine") ? "story" : mode !== "home" && run && run.n ? (isBoss() ? "boss" : run.n.floor ? "lounge" : bgKey() === "boat" ? "boat" : "tarantella") : "tarantella";
-  // The Godfather theme: André Rieu's official video (the label blocks its own uploads off YouTube), played in YouTube's player (it stays visible, as YouTube requires). Title screen only; the game's music waits while it is open.
-  function godfather() {
-    if ($("gf")) return;
-    const g = document.createElement("div"); g.id = "gf";
-    g.innerHTML = `<button aria-label="Close">✕</button><iframe src="https://www.youtube-nocookie.com/embed/qSxxQcVd2MU?start=5&autoplay=1&playsinline=1&rel=0" title="The Godfather Main Title Theme · André Rieu (official)" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
-    g.querySelector("button").onclick = () => g.remove(); document.body.append(g);
-  }
+  const musWant = () => !st.sound || !st.music || (gf.live && $("gfp")) ? "" : document.body.classList.contains("cine") ? "story" : mode !== "home" && run && run.n ? (isBoss() ? "boss" : run.n.floor ? "lounge" : bgKey() === "boat" ? "boat" : "tarantella") : "tarantella";
+  // The Godfather theme is the title screen's music: André Rieu's official video (the label blocks its own uploads off YouTube) in YouTube's own player,
+  // kept visible at 200x200 as YouTube requires. It starts muted (phones allow that), unmutes on the first tap, and the game's song steps aside while it plays.
+  const GF_SRC = "https://www.youtube-nocookie.com/embed/qSxxQcVd2MU?start=5&autoplay=1&mute=1&loop=1&playlist=qSxxQcVd2MU&playsinline=1&rel=0&enablejsapi=1";
+  const gf = { live: false, state: -1, muted: true };
+  const gfSay = (func, args = []) => { const f = $("gfp"); if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*"); };
+  addEventListener("message", (e) => {
+    if (!/youtube/.test(e.origin)) return; let d; try { d = JSON.parse(e.data); } catch (x) { return; }
+    const i = d && d.info; if (!i || typeof i !== "object") return;
+    if (i.playerState !== undefined) gf.state = i.playerState; if (i.muted !== undefined) gf.muted = i.muted;
+    gf.live = gf.state === 1 && !gf.muted;
+    if (gf.state === 1 && gf.muted && ac) { gfSay("unMute"); gfSay("setVolume", [80]); } // back on the title after a tap: no second tap needed
+  });
   function music() {
-    const gf = $("gf"); if (gf && mode !== "home") gf.remove();
-    const want = musWant(); if (!musG || want === musOn) return; musOn = want; const t = ac.currentTime;
+    if (mode !== "home" && $("gfp")) { $("gfp").closest(".jukebox").remove(); gf.live = false; }
+    const want = musWant(); if (!musG || want === musOn) return; musOn = want; document.body.dataset.mus = want || "none"; const t = ac.currentTime;
     musG.gain.cancelScheduledValues(t); musG.gain.setValueAtTime(musG.gain.value, t); musG.gain.linearRampToValueAtTime(0, t + 0.6);
     setTimeout(() => { if (musOn !== want) return; if (!want) return MUS.pause();
       MUS.src = `snd/mus-${want}.mp3`; MUS.play().catch(() => {}); const n = ac.currentTime; musG.gain.setValueAtTime(0, n); musG.gain.linearRampToValueAtTime(0.32, n + 1.2); }, 620);
@@ -819,7 +825,7 @@
       <button class="go" id="go">▶ ${st.night ? "CONTINUE" : "START"}: ${n.name}</button>
       <div class="row four"><button class="btn" id="shop">SHOP</button><button class="btn" id="prac">PRACTICE</button><button class="btn" id="crew">CREW ${crewGot().length}/${CREW.length}</button><button class="btn" id="log">LOG ${FISH.filter((f) => st.caught[f.id]).length}/${FISH.length}</button></div>
       ${goalHtml()}<div class="bars">${bars()}</div>
-      <div class="row sndrow"><button class="link" id="snd">SOUND: ${st.sound ? "ON" : "OFF"}</button><button class="link" id="mus">MUSIC: ${st.music ? "ON" : "OFF"}</button><button class="link gfbtn" id="gfb">🎻 GODFATHER THEME</button><button class="link gfbtn" id="sv">💾 SAVE GAME</button></div>
+      <div class="row sndrow"><button class="link" id="snd">SOUND: ${st.sound ? "ON" : "OFF"}</button><button class="link" id="mus">MUSIC: ${st.music ? "ON" : "OFF"}</button><button class="link gfbtn" id="sv">💾 SAVE GAME</button></div>${st.sound && st.music ? `<div class="jukebox"><iframe id="gfp" src="${GF_SRC}" title="The Godfather theme, André Rieu (official video)" allow="autoplay; encrypted-media" allowfullscreen></iframe><p>🎻 <b>Now playing</b><br>The Godfather theme<br><span>André Rieu</span><small>Quiet? Tap the video once.</small></p></div>` : ""}
       <p class="credits">Music: Kevin MacLeod (incompetech.com), CC BY 4.0 · Gull: Tony Phillips, CC BY 3.0 · Punch, coins: Gravity Sound, CC BY 4.0 · other sounds public domain</p>`);
     $("panel").classList.add("compact"); document.body.classList.add("home"); $("hero").querySelector("p").textContent = $("panel").querySelector(".sub").textContent; // tagline stays owned by the story text
     on("go", () => st.name ? talk(n.intro, () => start(n, false), n) : askName());
@@ -827,7 +833,9 @@
     on("shop", shop); on("prac", practice);
     on("snd", () => { st.sound = !st.sound; save(); home(); });
     on("mus", () => { st.music = !st.music; save(); home(); });
-    on("gfb", godfather); on("sv", saveGame);
+    on("sv", saveGame);
+    const hero = $("hero"); if (hero) document.body.style.setProperty("--heroB", Math.round(hero.getBoundingClientRect().bottom) + "px"); // the panel stops under the logo; the song card scrolls
+    gf.live = false; gf.state = -1; gf.muted = true; const yt = $("gfp"); if (yt) yt.addEventListener("load", () => yt.contentWindow.postMessage(JSON.stringify({ event: "listening", id: "gf" }), "*"));
   }
   function saveGame() {
     const code = saveCode(st);
