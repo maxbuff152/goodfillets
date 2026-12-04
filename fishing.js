@@ -1171,4 +1171,5 @@
   addEventListener("pointerdown", warm, true); // every tap: cheap, and it wakes audio a phone put to sleep
   addEventListener("resize", resize);
   resize(); home(); requestAnimationFrame(frame);
+  if ("serviceWorker" in navigator && window.isSecureContext) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
