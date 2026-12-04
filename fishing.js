@@ -843,14 +843,14 @@
   }
   function fishLog() {
     show(`<h1>FISH LOG</h1><p class="sub">Everything here is on our menu. Rarer fish = pricier dish = bigger tips.</p><div class="log">${FISH.map((f) => { const n = st.caught[f.id] || 0, R = RARITY[f.r];
-      return `<div class="fishcard${n ? "" : " unseen"}" style="border-color:${R.color}"><img src="img/fish-${f.id}.webp" alt=""><b>${n ? f.n : "???"}</b><i style="color:${R.color}">${R.label}</i><span>${n ? `×${n} · ${f.dish}` : "not caught yet"}</span></div>`; }).join("")}</div><button class="go" id="dock">◀ BACK</button>`);
+      return `<div class="fishcard${n ? "" : " unseen"}" style="border-color:${R.color}"><img src="img/fish-${f.id}.webp" alt=""><b>${n ? f.n : "???"}</b><i style="color:${R.color}">${R.label}</i><span>${n ? `×${n} · ${f.dish}` : "not caught yet"}</span></div>`; }).join("")}</div><button class="go stick" id="dock">◀ BACK</button>`);
     on("dock", home);
   }
   function crewGot() { return CREW.filter((c) => st.night >= c.day); }
   function crew() {
     show(`<h1>CREW CARDS</h1><p class="sub">Clear a story day to unlock a card.</p><div class="cards">${CREW.map((c) => { const cr = RARITY[CARD_R[c.who]] || RARITY[1], fc = FACE[c.who] || ["🎣"]; return st.night >= c.day
       ? `<div class="card${c.day > (st.crewSeen || 0) ? " fresh" : ""}" style="--rc:${cr.color}"><div class="badge"><img src="img/crew-${c.who}.webp" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${fc[0]}'}))"></div><em class="rk">${cr.label}</em><b>${CAST[c.who]}</b><i>SPECIAL MOVE: ${c.move}</i><span>${c.line}</span></div>`
-      : `<div class="card locked"><div class="badge"><span>❓</span></div><b>???</b><span>Clear Day ${c.day}</span></div>`; }).join("")}</div><button class="go" id="dock">◀ BACK</button>`);
+      : `<div class="card locked"><div class="badge"><span>❓</span></div><b>???</b><span>Clear Day ${c.day}</span></div>`; }).join("")}</div><button class="go stick" id="dock">◀ BACK</button>`);
     if (crewGot().some((c) => c.day > (st.crewSeen || 0))) { sfx.win(); st.crewSeen = st.night; save(); }
     on("dock", home);
   }
@@ -1026,7 +1026,7 @@
       const r = bob.fish ? bob.fish.r : 4;
       $("msg").textContent = run.n.floor ? (isBoss() ? run.n.lab.boss : run.n.lab.bite.replace("{t}", 41 + run.i)) : isBoss() ? "BITE! IT'S THE BOSS! TAP!" : r ? `BITE! ${RARITY[r].label} ON THE LINE! TAP!` : "BITE! TAP!";
       if (navigator.vibrate) navigator.vibrate(r >= 3 ? [60, 40, 120] : 60);
-      bob.timer = setTimeout(() => { if (mode === "bite") { $("msg").textContent = run.n.floor ? run.n.lab.away : "IT GOT AWAY. CAST AGAIN."; bob = null; mode = "cast"; } }, 1500 + 500 * lv("bell"));
+      bob.timer = setTimeout(() => { if (mode === "bite") { $("msg").textContent = run.n.floor ? run.n.lab.away : "IT GOT AWAY. CAST AGAIN."; bob = null; mode = "cast"; } }, 2000 + 500 * lv("bell"));
     }, rnd(900, 2400));
   }
 
@@ -1080,14 +1080,14 @@
         const id = boss ? "boss" : fishy.id, first = !st.caught[id];
         run.tips += tip; st.caught[id] = (st.caught[id] || 0) + 1;
         line = run.n.floor ? `${boss ? run.n.lab.bwin : run.n.lab.win}TABLE ${40 + run.i} · +$${tip}` : `${boss ? "BOSS DOWN! " : ""}${lb < 10 ? lb.toFixed(1) : Math.round(lb)} LB ${boss ? run.n.boss.toUpperCase() : fishy.n.toUpperCase()}! +$${tip}`;
-        run.note = boss ? lineFor(WIN_LINES, WIN_BY, card.t) : (first ? "NEW IN THE FISH LOG! " : "") + (first || Math.random() < 0.5 ? fishy.from : Math.random() < 0.3 ? R.joke : lineFor(WIN_LINES, WIN_BY, card.t));
+        run.note = boss ? lineFor(WIN_LINES, WIN_BY, card.kind === "fact" ? "" : card.t) : (first ? "NEW IN THE FISH LOG! " : "") + (first || Math.random() < 0.5 ? fishy.from : Math.random() < 0.3 ? R.joke : lineFor(WIN_LINES, WIN_BY, card.kind === "fact" ? "" : card.t));
         run.menu = boss || (card.t === "menu" && !(card.q + card.a).includes(fishy.dish)) ? "" : "On our menu: " + fishy.dish; // skip it when the question was about a different dish
         run.taste = (boss ? bossTaste(run.n.boss) : fishy.taste).replace(/^(?=.)/, "Tastes: "); // menu training: how you'd describe it to a guest
         run.unlock = first && !boss && UNLOCKS.some((u) => u.at === kinds()); sfx.win(); if (run.n.floor) sfx.bell(); else sfx.splash();
         if (run.unlock) [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.12, "triangle", 0.05, 0, 0.4 + i * 0.08));
       } else {
         run.combo = 0; run.missRow++; sfx.lose();
-        line = (fishy && fishy.r >= 2 ? `THE ${fishy.n.toUpperCase()} GOT AWAY. ` : "") + (o === null ? "LINE WENT SLACK. " : "SNAPPED THE LINE! ") + lineFor(MISS_LINES, MISS_BY, card.t);
+        line = (fishy && fishy.r >= 2 ? `THE ${fishy.n.toUpperCase()} GOT AWAY. ` : "") + (o === null ? "LINE WENT SLACK. " : "SNAPPED THE LINE! ") + lineFor(MISS_LINES, MISS_BY, card.kind === "fact" ? "" : card.t);
       }
       if (run.rush) run.rush--; if (run.triple) run.triple--; if (run.vip) run.vip--; const hush = run.silent > 0; if (run.silent) run.silent--;
       let dying = !run.practice && run.missRow >= 3;
@@ -1121,9 +1121,9 @@
   function die() {
     mode = "home"; bob = null; $("hud").hidden = true; $("msg").textContent = ""; sfx.boss(); sfx.tommy();
     const [title, text] = pickOne(DEATHS); scene(DEATH_ART[title], "shake");
-    show(`<h1 class="dead">YOU GOT WHACKED</h1><div class="big dead">${title}</div><p class="say">${text}</p><div class="first">${studyList(run.missed.slice(0, 1))}</div>
+    show(`<h1 class="dead">YOU GOT WHACKED</h1><div class="big dead">${title}</div><p class="say">${text}</p><div class="first">${studyList(run.missed)}</div>
       <button class="go" id="again">TRY ${run.n.name.split(" ·")[0].toUpperCase()} AGAIN</button><button class="link" id="dock">◀ TITLE</button>
-      <details class="why2"><summary>WHY? TAP TO SEE ▾</summary><div><p class="sub">3 misses in a row. The day starts over; today's tips are lost.</p><p class="sub">${(([w, l]) => CAST[w] + ": \"" + l + "\"")(pickOne(EULOGY))}</p>${studyList(run.missed.slice(1))}</div></details>`);
+      <details class="why2"><summary>WHY? TAP TO SEE ▾</summary><div><p class="sub">3 misses in a row. The day starts over; today's tips are lost.</p><p class="sub">${(([w, l]) => CAST[w] + ": \"" + l + "\"")(pickOne(EULOGY))}</p></div></details>`);
     $("panel").classList.add("ko");
     on("again", () => start(run.n, false)); on("dock", home);
   }
