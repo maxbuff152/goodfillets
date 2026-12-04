@@ -541,7 +541,7 @@
   const BOSSIMG = { menu: IMG("fish-marlin"), wine: IMG("fish-marlin"), service: IMG("fish-shark"), scenario: IMG("fish-shark"), all: IMG("fish-shark") };
   const REELIMG = REELS.map((_, i) => IMG("reel-" + i));
   const ready = (im) => im && im.complete && im.naturalWidth;
-  const need = () => Math.ceil(casts() * 0.6);
+  const need = () => 10; // Maxwell 2026-12-04: 10 fish to clear a day
   const cards = buildCards(window.STUDY_DECKS, window.FISH_EXTRA, window.FISH_WINES, Math.random, window.MENU_DATA);
   const $ = (id) => document.getElementById(id);
   const cv = $("sea"), g = cv.getContext("2d");
@@ -795,7 +795,7 @@
   const night = () => (st.night < NIGHTS.length ? NIGHTS[st.night] : openShift());
   const openShift = () => { const sh = pickOne(SHIFTS), sp = SPECIALS[(st.days || 0) % SPECIALS.length];
     return { ...OPEN, ...sh, t: "all", name: OPEN.name + " · " + sp.name, intro: [["note", sp.line], ...OPEN.pre, ...sh.intro] }; };
-  const casts = () => 8 + 2 * lv("cooler");
+  const casts = () => 13 + 2 * lv("cooler"); // room for 3 misses; each cooler adds 2
   const rank = () => rankFor(st.night, Object.values(st.caught).reduce((a, b) => a + b, 0));
   const learnedAll = () => Object.keys(TOPICS).reduce((a, k) => a + mastery(cards, st, k).learned, 0);
   const goalHtml = (extra) => { const t = dayKey(); return `<div class="goal"><span>TODAY'S GOAL: LEARN ${GOAL} NEW CARDS</span>${pips(goalNow(st.goal, t))}<em>${streakNow(st.streak, t) ? "🔥 " + streakNow(st.streak, t) + "-day streak" : "Start a streak"} · Learned ${learnedAll()}/${cards.length}</em>${extra || ""}</div>`; };
@@ -1127,7 +1127,7 @@
   }
   function end() {
     mode = "home"; bob = null; $("hud").hidden = true; $("msg").textContent = "";
-    const passed = run.right >= Math.ceil(casts() * 0.6), story = !run.practice && st.night < NIGHTS.length;
+    const passed = run.right >= need(), story = !run.practice && st.night < NIGHTS.length;
     run.tips = payout(run);
     if (!run.practice) st.streak = bumpStreak(st.streak, dayKey());
     st.days = (st.days || 0) + 1; st.tips += run.tips; st.cash += run.tips; st.best = Math.max(st.best, run.tips); st.bestCombo = Math.max(st.bestCombo, run.best);
