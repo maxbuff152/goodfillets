@@ -360,16 +360,16 @@
 
   // ---- story: 7 nights that follow the real training schedule (Orientation → Mock), then open shifts ----
   const CAST = { george: "GEORGE (GM)", trey: "TREY (Manager)", solomon: "SOLOMON (Manager)", ryan: "RYAN (Manager)", jay: "THE SOMM", anthony: "CHEF ANTHONY", sous: "THE SOUS CHEF", vinny: "VINNY (\"Corporate\")", sal: "BIG SAL", you: "YOU", gull: "A SEAGULL", note: "" };
-  // The premise: skip LS (Landry's Select Club) at Table 32, the mob knocks you out, and you get demoted to fisherman.
+  // The premise: skip LSC (Landry's Select Club) at Table 32, the mob knocks you out, and you get demoted to fisherman.
   // Days 1-3 you fish off the pier. Day 4 the mob "lends" you a boat. Day 7 you get Table 32 back.
   // Each night: intro = hook, mid = twist shown at the halfway cast, win = payoff that sets up the next night.
   const NIGHTS = [
     { t: "menu", name: "Day 1 · Table 32", boss: "The Oyster Bar Trash Panda",
-      intro: [["note", "Friday night. Table 32. Four suits. One black card. Zero patience. You drop the check and never offer Landry's Select Club."], ["trey", "...Did you offer LS on 32?"], ["you", "They looked like they already had it?"], ["trey", "That's Vinny. He tells people he's 'Corporate.' He is NOT Corporate."], ["vinny", "Kid. Landry's Select Club. Every table. Every time. It's on the POSTER."], ["sal", "Mr. Vinny would like a word. With the back of your head."], ["note", "Everything goes dark."],
+      intro: [["note", "Friday night. Table 32. Four suits. One black card. Zero patience. You drop the check and never offer Landry's Select Club."], ["trey", "...Did you offer LSC on 32?"], ["you", "They looked like they already had it?"], ["trey", "That's Vinny. He tells people he's 'Corporate.' He is NOT Corporate."], ["vinny", "Kid. Landry's Select Club. Every table. Every time. It's on the POSTER."], ["sal", "Mr. Vinny would like a word. With the back of your head."], ["note", "Everything goes dark."],
         ["note", "You wake up behind the oyster bar in rubber boots. Somebody wrote FISHERMAN on your name tag, in Sharpie. Beside you sits a cannoli from Vinny. Nobody touches it."], ["george", "Good news: you still work here. Bad news: you're the fisherman now. Fill the ice chest. Tap the water to cast. When it says BITE, tap. Answer right, keep the fish."]],
       fx: "rush", mid: "TABLE 9 ASKS IF THE OYSTERS ARE FRESH. ONE WINKS BACK. EVERYBODY ORDERS A DOZEN.",
       win: [["you", "Is this about my survey scores?"], ["sal", "Leave the cannoli. Or eat it. We'll see what kind of fisherman you are."], ["you", "We have a fisherman?"], ["george", "We do now."], ["anthony", "Ice chest full on day one. Tomorrow, do it faster. And wipe those boots before they touch my line."], ["note", "Day 1 as the fisherman. You smell like the fisherman."], ["note", "Trey radios down: 'Is the fisherman clocked in?' Nobody has ever clocked in a fisherman."], ["george", "Put him on the schedule. Section: the dock. Hours: the tide."], ["note", "Behind you, somebody cracks a crab leg. Slowly. You know who it is."]] },
-    { t: "service", name: "Day 2 · The Bar Stool", boss: "Big Bertha the LS Snapper",
+    { t: "service", name: "Day 2 · The Bar Stool", boss: "Big Bertha the LSC Snapper",
       intro: [["note", "Day 2. Vinny is on a bar stool at the oyster bar."], ["note", "He's cracking crab legs with his bare hands. Looking at you."], ["vinny", "Kid. Steps of service. From the top."], ["you", "Good evening, welcome to Willie G's. My name is [name], and I'll be taking care of you this evening. First time with us, or celebrating anything tonight?"], ["vinny", "...Keep goin'."], ["you", "Drinks. Specials. Ring it in before you bring it."], ["sal", "Ay, he's learnin'. Somebody write that down."], ["vinny", "And at the check?"], ["you", "Landry's Select Club. One-time $25, no annual fee. $25 back if they sign up online in 24 hours."], ["vinny", "Now do it for every table. In order. Go."], ["note", "It's 91 degrees in December. The AC quit at lunch and left no note."], ["sal", "See that cannoli? It's for whoever skips a step. Nobody's eaten it yet."], ["trey", "(from the host stand) Ring it before you bring it. I see everything. I have a clipboard and a sharpened pencil."]],
       fx: "timer", mid: "A 4-TOP HAS NURSED ONE APP FOR TWO HOURS. VINNY SAYS 'RESPECT.' YOU'RE ON THE CLOCK.",
       win: [["note", "Big Sal tips you one (1) shrimp. It's a great honor."], ["solomon", "Okay, fisherman. That's how you talk to a table."], ["vinny", "Leave the crab. Keep the steps in order."], ["trey", "Steps of service, in order, from a bar stool. I'm putting it in the binder."], ["sal", "Ay, the cannoli's still there. Nobody skipped a step. I'm almost proud."], ["vinny", "Tomorrow, 5:59. The sharks come in. Don't let 'em drink cheap."], ["note", "Big Sal pats the cannoli like a loyal dog. It is not a dog."]] },
@@ -393,9 +393,9 @@
     { t: "all", name: "Day 7 · Table 32 Again", boss: "THE CRITIC (a catfish in a monocle)",
       intro: [["note", "Day 7. George calls you in off the boat."], ["george", "You're un-demoted. One table. Table 32."], ["note", "Table 32. Black card. Four suits. The man in the pinstripes smiles."], ["vinny", "Evenin'. No rush on the check."], ["note", "Big Sal holds the check presenter like a brick."], ["note", "At Table 33, a catfish in a monocle opens a notebook."], ["george", "Every table. Every time. Prove it tonight and the boots go in your locker."]],
       fx: "crunch", mid: "VINNY ORDERS ANOTHER ROUND. THE CATFISH IS WRITING. DON'T LOOK AT THE CATFISH. YOU ARE LOOKING AT THE CATFISH.",
-      win: [["note", "You greet the table. Drinks. Specials. Rung in before you bring it. The catfish nods. Your hand doesn't shake. Much."], ["you", "Before I drop this... are you a Landry's Select Club member?"], ["vinny", "...Kid. I been waitin' a WEEK for somebody to ask me that."], ["note", "He signs up. He tips 30%. Big Sal cries a little."], ["note", "The catfish closes his notebook. Five stars. The monocle falls out."], ["george", "Welcome back. Every table. Every time."], ["trey", "You smell like a bait shop. You're in section 4."], ["note", "Trey and George high-five. Two bald heads in one spotlight. You go blind. Worth it."], ["anthony", "Saved you a shift meal. It's fish. You caught it."], ["note", "YOU'RE A SERVER AGAIN. Vinny lets you keep the boat. You'll never skip LS again."]] }
+      win: [["note", "You greet the table. Drinks. Specials. Rung in before you bring it. The catfish nods. Your hand doesn't shake. Much."], ["you", "Before I drop this... are you a Landry's Select Club member?"], ["vinny", "...Kid. I been waitin' a WEEK for somebody to ask me that."], ["note", "He signs up. He tips 30%. Big Sal cries a little."], ["note", "The catfish closes his notebook. Five stars. The monocle falls out."], ["george", "Welcome back. Every table. Every time."], ["trey", "You smell like a bait shop. You're in section 4."], ["note", "Trey and George high-five. Two bald heads in one spotlight. You go blind. Worth it."], ["anthony", "Saved you a shift meal. It's fish. You caught it."], ["note", "YOU'RE A SERVER AGAIN. Vinny lets you keep the boat. You'll never skip LSC again."]] }
   ];
-  const OPEN = { t: "all", floor: true, name: "Back on the Floor", boss: "A VIP with a black card", taunt: "THE VIP TAKES TABLE 32'S OLD SEAT. BLACK CARD ALREADY OUT.", intro: [["george", "Just checkin' in. You offerin' LS at every table?"], ["you", "Every table, every time."]], win: [["george", "Good. Keep it up. Don't make it weird."]],
+  const OPEN = { t: "all", floor: true, name: "Back on the Floor", boss: "A VIP with a black card", taunt: "THE VIP TAKES TABLE 32'S OLD SEAT. BLACK CARD ALREADY OUT.", intro: [["george", "Just checkin' in. You offerin' LSC at every table?"], ["you", "Every table, every time."]], win: [["george", "Good. Keep it up. Don't make it weird."]],
     // Floor wording: each cast is a table, each catch a ticket. Pre-shift is the one scene with no fishing in it.
     pre: [["george", "Pre-shift. Section 4 is yours. Tables seat fast, so smile faster."], ["trey", "Every ticket in on time. I have a stopwatch. And a backup stopwatch."], ["george", "Table 32's old seat is open. Somebody important is coming. Don't make it weird."]],
     lab: { hud: "TURN {n} TABLES TO CALL THE SHIFT DONE. TAP THE FLOOR TO TAKE A TABLE.", bite: "TABLE {t} IS SEATED! TAP!", boss: "THE VIP IS SEATED! TAP!", away: "TABLE WALKED. TAP TO TAKE THE NEXT.", win: "TICKET IN! ", bwin: "VIP HANDLED! ", check: "TABLE CHECK", next: "NEXT TABLE ▶", wait: "WAIT FOR THE NEXT TABLE", rail: "TABLES", railDone: "SERVICE ✓", tag: "TABLE {t} · SERVICE" } };
@@ -407,7 +407,7 @@
     { taunt: "FIRST VISIT. ORDERS 'THE USUAL.' STARES AT YOU.",
       intro: [["solomon", "Table 8 wants 'the usual.'"], ["you", "It's their first time here."], ["solomon", "Yep. Good luck."]], fx: "shuffle", mid: "TABLE 8 SAYS THE USUAL IS 'THE CRAB THING.' THERE ARE NINE CRAB THINGS. PICK ONE.",
       win: [["solomon", "You read their mind. Do mine. Am I giving you Friday off?"], ["you", "...No?"], ["solomon", "Correct."]] },
-    { taunt: "VINNY'S BACK AT TABLE 32. HE 'FORGOT' IF HE'S IN LS.",
+    { taunt: "VINNY'S BACK AT TABLE 32. HE 'FORGOT' IF HE'S IN LSC.",
       intro: [["ryan", "Uh. Table 32 asked for you. The guy in the pinstripes."], ["vinny", "Kid. Just checkin' you still ask. Every table."]], fx: "rush", mid: "BIG SAL CRACKS HIS KNUCKLES. FRIENDLY. MOSTLY. EVERY TIP FEELS LIKE A TIP-OFF.",
       win: [["vinny", "Still got it. The boat misses you."], ["ryan", "He tipped in shrimp. Is that... Sunday brunch money?"]] },
     { taunt: "THE CATFISH IS BACK. NEW MONOCLE. SAME NOTES.",
@@ -421,7 +421,7 @@
     ["SHARK BAIT", "They chum the water with your apron on. The Happy Hour Shark had happy hour."]
   ];
   // On the death screen one crew member reacts.
-  const EULOGY = [["trey", "Didn't offer LS. Rest in peace."], ["george", "Take 'em off the schedule. ...Actually, leave 'em on. They'll be back."], ["jay", "Pour one out for 'em. Not the Caymus."], ["anthony", "Tell 'em their ticket's still on the rail."], ["ryan", "Cool. Who's covering their Sunday?"], ["solomon", "I told 'em. Every. Single. Table."], ["sous", "...The Trooper's gonna miss 'em."]];
+  const EULOGY = [["trey", "Didn't offer LSC. Rest in peace."], ["george", "Take 'em off the schedule. ...Actually, leave 'em on. They'll be back."], ["jay", "Pour one out for 'em. Not the Caymus."], ["anthony", "Tell 'em their ticket's still on the rail."], ["ryan", "Cool. Who's covering their Sunday?"], ["solomon", "I told 'em. Every. Single. Table."], ["sous", "...The Trooper's gonna miss 'em."]];
   // Crew surprises while you fish. fx: rush = double tips x3, tips = +$5, ask = +1 call to Solomon, steal = lose the cast.
   const CAMEOS = [
     ["A SEAGULL STOLE YOUR BAIT. IT'S FROM GALVESTON.", "steal"],
@@ -456,7 +456,7 @@
     ["SECRET: THE TICKET PRINTER IS SILENT. FOR ONE BEAUTIFUL SECOND. +$5", "tips"],
     ["SECRET: A 4-TOP LEAVES ON TIME. NOBODY WILL BELIEVE YOU. +1 CALL", "ask"],
     ["SECRET: IT'S 72 AND DRY IN HOUSTON. THE FISH THINK IT'S A TRAP. DOUBLE TIPS x3", "rush"],
-    ["SECRET: VINNY'S YACHT DROPS AN LS CARD WITH YOUR NAME ON IT. DOUBLE TIPS x3", "rush"],
+    ["SECRET: VINNY'S YACHT DROPS AN LSC CARD WITH YOUR NAME ON IT. DOUBLE TIPS x3", "rush"],
     ["SECRET: GEORGE AND TREY STAND BACK TO BACK ON THE DOCK. THE SUN BLINKS FIRST. +$5", "tips"]
   ];
   // Crew cameos that unlock as the fish log fills (number of kinds caught).
@@ -484,12 +484,12 @@
     { day: 4, who: "solomon", move: "Section Saver", line: "Has handled every table you're scared of. Twice." },
     { day: 5, who: "sous", move: "Knife & Fire", line: "Knife skills, a canoe, and a pet grouper called the Trooper (allegedly)." },
     { day: 6, who: "ryan", move: "The Schedule", line: "You're on Sunday brunch. You were always on Sunday brunch." },
-    { day: 7, who: "vinny", move: "Story Complete", line: "Signed up for LS. Tipped 30%. Let you keep the boat. You're a server again." },
+    { day: 7, who: "vinny", move: "Story Complete", line: "Signed up for LSC. Tipped 30%. Let you keep the boat. You're a server again." },
     { day: 7, who: "george", move: "The Glare", line: "The GM. Brightest head in the Gulf. Visible from space. Signs off every pre-shift with 'Don't make it weird.'" }
   ];
   const FACE = { george: ["👔", "#ffcf4a"], trey: ["📋", "#9df0ff"], solomon: ["📞", "#7dffb0"], ryan: ["📅", "#c9a7ff"], jay: ["🍷", "#ff8fa8"], vinny: ["🕴️", "#ff6f6f"], anthony: ["👨‍🍳", "#ffffff"], sous: ["🔪", "#ffb37a"], chief: ["🥥", "#d9b07a"], willie: ["🐋", "#6fd3ff"], gull: ["🐦", "#e6f2f8"], you: ["🎣", "#ffcf4a"] };
   const CARD_R = { trey: 1, anthony: 1, jay: 2, solomon: 2, sous: 3, ryan: 3, vinny: 4, george: 4 }; // card frame color = a rarity color, rising with the story day
-  const TAUNT = ["THE TRASH PANDA SHOWED UP IN A TUX. WANTS TABLE 32, A VIEW AND NO QUESTIONS.", "BIG BERTHA HAS AN LS CARD. NOBODY ASKED HER EITHER.", "5:59. ONE MINUTE LEFT. THE HAPPY HOUR SHARK SMELLS A DISCOUNT.", "THE SPLIT-CHECK SWORDFISH WANTS SEVEN CHECKS. AND THE CAPTAIN.", "THE GROUPER TROOPER SALUTES. THEN THE TICKET. THEN YOU. IN THAT ORDER.", "THE SEAGULL CLICKS ITS PEN. VINNY'S LISTENING ON THE RADIO.", "THE CRITIC LOWERS HIS MONOCLE. VINNY STOPS CHEWING."];
+  const TAUNT = ["THE TRASH PANDA SHOWED UP IN A TUX. WANTS TABLE 32, A VIEW AND NO QUESTIONS.", "BIG BERTHA HAS AN LSC CARD. NOBODY ASKED HER EITHER.", "5:59. ONE MINUTE LEFT. THE HAPPY HOUR SHARK SMELLS A DISCOUNT.", "THE SPLIT-CHECK SWORDFISH WANTS SEVEN CHECKS. AND THE CAPTAIN.", "THE GROUPER TROOPER SALUTES. THEN THE TICKET. THEN YOU. IN THAT ORDER.", "THE SEAGULL CLICKS ITS PEN. VINNY'S LISTENING ON THE RADIO.", "THE CRITIC LOWERS HIS MONOCLE. VINNY STOPS CHEWING."];
   // Gear keeps forever (ids kept so old saves carry over). Bait and favors pack into your next day, then they're used up.
   const SHOP = [
     { id: "rod",    name: "Non-Slip Shoes",    say: "Stop sliding around the dock like it's the dish pit. +3 sec to answer.", base: 40, max: 3 },
@@ -609,24 +609,31 @@
       if (!musG) { musG = ac.createGain(); musG.gain.value = 0; ac.createMediaElementSource(MUS).connect(musG).connect(ac.destination); }
       for (const n of ["splash", "register", "bell", "gull", "coins", "punch", "knuckle"]) if (!(n in CLIPS)) { CLIPS[n] = null; fetch(`snd/sfx-${n}.mp3`).then((r) => r.arrayBuffer()).then((a) => ac.decodeAudioData(a)).then((d) => (CLIPS[n] = d)).catch(() => {}); }
     } catch (e) { /* no audio: game still works */ }
-    if ($("gfp") && !gf.live) { gfSay("unMute"); gfSay("setVolume", [80]); gfSay("playVideo"); }
+    if (gf.on && !gf.live) gfLoud();
   }
   // Each place has its own song: story scenes, the boss, the floor, the boat days, the pier.
-  const musWant = () => !st.sound || !st.music || (gf.live && $("gfp")) ? "" : document.body.classList.contains("cine") ? "story" : mode !== "home" && run && run.n ? (isBoss() ? "boss" : run.n.floor ? "lounge" : bgKey() === "boat" ? "boat" : "tarantella") : "tarantella";
-  // The Godfather theme is the title screen's music: André Rieu's official video (the label blocks its own uploads off YouTube) in YouTube's own player,
-  // kept visible at 200x200 as YouTube requires. It starts muted (phones allow that), unmutes on the first tap, and the game's song steps aside while it plays.
+  const musWant = () => !st.sound || !st.music || gf.live ? "" : document.body.classList.contains("cine") ? "story" : mode !== "home" && run && run.n ? (isBoss() ? "boss" : run.n.floor ? "lounge" : bgKey() === "boat" ? "boat" : "tarantella") : "tarantella";
+  // The Godfather theme plays from the title screen through the story until you reach the dock: André Rieu's official video (the label blocks its own
+  // uploads off YouTube) in a hidden YouTube player (Maxwell 2026-12-04: no button, no card). Starts muted (phones allow that), unmutes on the first tap; the game's song steps aside while it plays.
   const GF_SRC = "https://www.youtube-nocookie.com/embed/qSxxQcVd2MU?start=5&autoplay=1&mute=1&loop=1&playlist=qSxxQcVd2MU&playsinline=1&rel=0&enablejsapi=1";
-  const gf = { live: false, state: -1, muted: true };
+  const gf = { on: false, live: false, state: -1, muted: true };
   const gfSay = (func, args = []) => { const f = $("gfp"); if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*"); };
+  const gfLoud = () => { gfSay("unMute"); gfSay("setVolume", [80]); gfSay("playVideo"); };
   addEventListener("message", (e) => {
     if (!/youtube/.test(e.origin)) return; let d; try { d = JSON.parse(e.data); } catch (x) { return; }
     const i = d && d.info; if (!i || typeof i !== "object") return;
     if (i.playerState !== undefined) gf.state = i.playerState; if (i.muted !== undefined) gf.muted = i.muted;
-    gf.live = gf.state === 1 && !gf.muted;
-    if (gf.state === 1 && gf.muted && ac) { gfSay("unMute"); gfSay("setVolume", [80]); } // back on the title after a tap: no second tap needed
+    gf.live = gf.on && gf.state === 1 && !gf.muted;
+    if (gf.state === 1 && !gf.on) gfSay("pauseVideo"); else if (gf.state === 1 && gf.muted && ac) gfLoud(); // after any tap, no second tap needed
   });
+  function gfMount() {
+    if ($("gfp")) return; const f = document.createElement("iframe");
+    Object.assign(f, { id: "gfp", src: GF_SRC, title: "The Godfather theme, André Rieu (official video)", allow: "autoplay; encrypted-media", tabIndex: -1 }); f.setAttribute("aria-hidden", "true");
+    f.addEventListener("load", () => f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: "gf" }), "*")); document.body.append(f);
+  }
   function music() {
-    if (mode !== "home" && $("gfp")) { $("gfp").closest(".jukebox").remove(); gf.live = false; }
+    const gfWant = !!(st.sound && st.music) && (mode === "home" || document.body.classList.contains("cine"));
+    if (gfWant !== gf.on) { gf.on = gfWant; if (gfWant) { gfMount(); if (ac) gfLoud(); } else { gfSay("pauseVideo"); gf.live = false; } }
     const want = musWant(); if (!musG || want === musOn) return; musOn = want; document.body.dataset.mus = want || "none"; const t = ac.currentTime;
     musG.gain.cancelScheduledValues(t); musG.gain.setValueAtTime(musG.gain.value, t); musG.gain.linearRampToValueAtTime(0, t + 0.6);
     setTimeout(() => { if (musOn !== want) return; if (!want) return MUS.pause();
@@ -820,12 +827,12 @@
   function home() {
     mode = "home"; bob = null; $("hud").hidden = true; $("msg").textContent = ""; scene(null);
     const n = night();
-    show(`<h1 class="inpanel">GOOD<br>FILLETS</h1><p class="sub inpanel">${st.night >= NIGHTS.length ? "Back on the floor. Every table, every time." : !st.cast && !st.night ? "Catch fish. Answer menu questions. Win your server job back." : "demoted to fisherman. still offering LS."}</p>
+    show(`<h1 class="inpanel">GOOD<br>FILLETS</h1><p class="sub inpanel">${st.night >= NIGHTS.length ? "Back on the floor. Every table, every time." : !st.cast && !st.night ? "Catch fish. Answer menu questions. Win your server job back." : "demoted to fisherman. still offering LSC."}</p>
       <div class="stats"><div><b>$${st.cash}</b><span>tips to spend</span></div><div><b>${st.night < NIGHTS.length ? st.night + 1 + "/7" : "Done ★"}</b><span>day</span></div><div><b>${rank()}</b><span>rank</span></div></div>
       <button class="go" id="go">▶ ${st.night ? "CONTINUE" : "START"}: ${n.name}</button>
       <div class="row four"><button class="btn" id="shop">SHOP</button><button class="btn" id="prac">PRACTICE</button><button class="btn" id="crew">CREW ${crewGot().length}/${CREW.length}</button><button class="btn" id="log">LOG ${FISH.filter((f) => st.caught[f.id]).length}/${FISH.length}</button></div>
       ${goalHtml()}<div class="bars">${bars()}</div>
-      <div class="row sndrow"><button class="link" id="snd">SOUND: ${st.sound ? "ON" : "OFF"}</button><button class="link" id="mus">MUSIC: ${st.music ? "ON" : "OFF"}</button><button class="link gfbtn" id="sv">💾 SAVE GAME</button></div>${st.sound && st.music ? `<div class="jukebox"><iframe id="gfp" src="${GF_SRC}" title="The Godfather theme, André Rieu (official video)" allow="autoplay; encrypted-media" allowfullscreen></iframe><p>🎻 <b>Now playing</b><br>The Godfather theme<br><span>André Rieu</span><small>Quiet? Tap the video once.</small></p></div>` : ""}
+      <div class="row sndrow"><button class="link" id="snd">SOUND: ${st.sound ? "ON" : "OFF"}</button><button class="link" id="mus">MUSIC: ${st.music ? "ON" : "OFF"}</button><button class="link gfbtn" id="sv">💾 SAVE GAME</button></div>
       <p class="credits">Music: Kevin MacLeod (incompetech.com), CC BY 4.0 · Gull: Tony Phillips, CC BY 3.0 · Punch, coins: Gravity Sound, CC BY 4.0 · other sounds public domain</p>`);
     $("panel").classList.add("compact"); document.body.classList.add("home"); $("hero").querySelector("p").textContent = $("panel").querySelector(".sub").textContent; // tagline stays owned by the story text
     on("go", () => st.name ? talk(n.intro, () => start(n, false), n) : askName());
@@ -835,7 +842,6 @@
     on("mus", () => { st.music = !st.music; save(); home(); });
     on("sv", saveGame);
     const hero = $("hero"); if (hero) document.body.style.setProperty("--heroB", Math.round(hero.getBoundingClientRect().bottom) + "px"); // the panel stops under the logo; the song card scrolls
-    gf.live = false; gf.state = -1; gf.muted = true; const yt = $("gfp"); if (yt) yt.addEventListener("load", () => yt.contentWindow.postMessage(JSON.stringify({ event: "listening", id: "gf" }), "*"));
   }
   function saveGame() {
     const code = saveCode(st);
