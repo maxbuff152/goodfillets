@@ -600,8 +600,16 @@
     } catch (e) { /* no audio: game still works */ }
   }
   // Each place has its own song: story scenes, the boss, the floor, the boat days, the pier.
-  const musWant = () => !st.sound || !st.music ? "" : document.body.classList.contains("cine") ? "story" : mode !== "home" && run && run.n ? (isBoss() ? "boss" : run.n.floor ? "lounge" : bgKey() === "boat" ? "boat" : "tarantella") : "tarantella";
+  const musWant = () => !st.sound || !st.music || $("gf") ? "" : document.body.classList.contains("cine") ? "story" : mode !== "home" && run && run.n ? (isBoss() ? "boss" : run.n.floor ? "lounge" : bgKey() === "boat" ? "boat" : "tarantella") : "tarantella";
+  // The Godfather theme: André Rieu's official video (the label blocks its own uploads off YouTube), played in YouTube's player (it stays visible, as YouTube requires). Title screen only; the game's music waits while it is open.
+  function godfather() {
+    if ($("gf")) return;
+    const g = document.createElement("div"); g.id = "gf";
+    g.innerHTML = `<button aria-label="Close">✕</button><iframe src="https://www.youtube-nocookie.com/embed/qSxxQcVd2MU?start=5&autoplay=1&playsinline=1&rel=0" title="The Godfather Main Title Theme · André Rieu (official)" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    g.querySelector("button").onclick = () => g.remove(); document.body.append(g);
+  }
   function music() {
+    const gf = $("gf"); if (gf && mode !== "home") gf.remove();
     const want = musWant(); if (!musG || want === musOn) return; musOn = want; const t = ac.currentTime;
     musG.gain.cancelScheduledValues(t); musG.gain.setValueAtTime(musG.gain.value, t); musG.gain.linearRampToValueAtTime(0, t + 0.6);
     setTimeout(() => { if (musOn !== want) return; if (!want) return MUS.pause();
@@ -800,7 +808,7 @@
       <button class="go" id="go">▶ ${st.night ? "CONTINUE" : "START"}: ${n.name}</button>
       <div class="row four"><button class="btn" id="shop">SHOP</button><button class="btn" id="prac">PRACTICE</button><button class="btn" id="crew">CREW ${crewGot().length}/${CREW.length}</button><button class="btn" id="log">LOG ${FISH.filter((f) => st.caught[f.id]).length}/${FISH.length}</button></div>
       ${goalHtml()}<div class="bars">${bars()}</div>
-      <div class="row sndrow"><button class="link" id="snd">SOUND: ${st.sound ? "ON" : "OFF"}</button><button class="link" id="mus">MUSIC: ${st.music ? "ON" : "OFF"}</button></div>
+      <div class="row sndrow"><button class="link" id="snd">SOUND: ${st.sound ? "ON" : "OFF"}</button><button class="link" id="mus">MUSIC: ${st.music ? "ON" : "OFF"}</button><button class="link gfbtn" id="gfb">🎻 GODFATHER THEME</button></div>
       <p class="credits">Music: Kevin MacLeod (incompetech.com), CC BY 4.0 · Gull: Tony Phillips, CC BY 3.0 · Punch, coins: Gravity Sound, CC BY 4.0 · other sounds public domain</p>`);
     $("panel").classList.add("compact"); document.body.classList.add("home"); $("hero").querySelector("p").textContent = $("panel").querySelector(".sub").textContent; // tagline stays owned by the story text
     on("go", () => st.name ? talk(n.intro, () => start(n, false), n) : askName());
@@ -808,6 +816,7 @@
     on("shop", shop); on("prac", practice);
     on("snd", () => { st.sound = !st.sound; save(); home(); });
     on("mus", () => { st.music = !st.music; save(); home(); });
+    on("gfb", godfather);
   }
   function askName() {
     show(`<h1>WHO ARE YOU?</h1><p class="sub">Your name goes in the story.</p><input id="nm" maxlength="14" placeholder="first name" autocomplete="off"><button class="go" id="ok">THAT'S ME ▶</button>`);
